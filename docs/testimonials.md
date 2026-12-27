@@ -121,6 +121,7 @@ carries no `reviewRating` and no `aggregateRating`, and it should stay that way.
 | --- | --- |
 | `/testimonials` | All of them. Adding a file changes this page with no code edit. |
 | `/counselling` | `nikhita-leela`, `bernard-altman`, `jacob-s` |
+| `/counselling-for-couples` | `nikhita-leela`, `jacob-s`, `bernard-altman` (individual work, mentoring and a professional reference) |
 | `/counselling-for-meditators` | `vera`, `ashraf-vahed`, `bernard-altman` |
 | `/mentoring-for-young-men` | `jacob-s`, `bernard-altman` |
 | `/mentoring-for-adolescents` | `jacob-s`, `parent-mentoring`, `bernard-altman` |

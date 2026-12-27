@@ -5,6 +5,12 @@ import CtaPair from '../components/CtaPair.astro';
 import FAQ from '../components/FAQ.astro';
 import StickyConsultationCTA from '../components/StickyConsultationCTA.astro';
 import { Image } from 'astro:assets';
+import CounsellingSlider from '../components/CounsellingSlider.astro';
+import { getPublishedTestimonial } from '../data/testimonials';
+import seated from '../assets/Michael-portrait-2.PNG';
+import garden from '../assets/counselling-cape-town-garden.webp';
+import interior from '../assets/counselling-cape-town-interior.webp';
+import mist from '../assets/cape-town-mountain-mist.jpg';
 import michael from '../assets/michael-portrait-new.jpg';
 import chairs from '../assets/counselling-cape-town-chairs.webp';
 import coast from '../assets/cape-town-atlantic-dusk.jpg';
@@ -17,25 +23,74 @@ const whatsapp = 'https://wa.me/27798407707?text=' + encodeURIComponent(
   'Hi Michael, I’d like to ask about couples counselling.'
 );
 
+const concerns = [
+  {
+    title: 'Recurring arguments',
+    heading: 'A whole evening lost to a petty fight',
+    experience: 'You’ve spent the better part of the evening arguing with the very person you were looking forward to coming home to. By the following morning, what you were arguing about seems quite insignificant.',
+    work: 'I might ask you to take me through one such argument. It may be, for instance, that whilst one of you was at great pains to explain what happened, the other was waiting for an apology. What did each of you need to hear at the time?',
+  },
+  {
+    title: 'Infidelity and broken trust',
+    heading: 'What happens after an affair?',
+    experience: 'One of you may be desperate to put the affair behind you, whilst the other is still trying to piece together what’s happened. A question that’s been answered any number of times comes up again.',
+    work: 'There needs to be room for those questions, and for an honest account of what took place. Hearing both of you doesn’t mean holding you equally responsible for the affair. We can take some time over whether you’d like to rebuild trust and what that would require.',
+  },
+  {
+    title: 'Feeling distant',
+    heading: 'Living together and missing one another',
+    experience: 'You know where your partner’s been all day, whom they’ve seen and what time they’ll be home. You may have very little idea of how they are.',
+    work: 'I’d be interested in what you used to enjoy about one another and what, over time, you’ve stopped sharing. If there’s something you’ve been wanting to tell your partner for months, we can spend some time with what makes it so difficult to say.',
+  },
+  {
+    title: 'Affection and intimacy',
+    heading: 'When even an embrace gets complicated',
+    experience: 'You may long to be held by your partner and find yourself avoiding even an embrace for fear that it’ll lead to sex. Your partner may be wondering whether you still find them attractive.',
+    work: 'I help each of you put into words what you enjoy, what you miss and what you’re uncomfortable with. It can be quite a relief to be able to ask for affection and to know that either of you is free to say where you’d like it to stop.',
+  },
+  {
+    title: 'Whether to stay together',
+    heading: 'When one of you is thinking of leaving',
+    experience: 'For one of you, coming to counselling may be a last attempt to salvage the relationship. The other may be hoping to find a way to speak about leaving.',
+    work: 'I’d like to hear what still matters to each of you about the relationship and what you find untenable. You can take some time to consider whether you’re willing and able to make the changes you’re asking of one another. The decision is yours.',
+  },
+];
+
+const room = [
+  { src: chairs, alt: 'Two armchairs in the consulting room in Newlands' },
+  { src: garden, alt: 'The couch overlooking the garden' },
+  { src: interior, alt: 'The seating area and bookshelves in the consulting room' },
+];
+
+// Keep each excerpt and its attribution together, using only published reflections.
+const reflections = await Promise.all([
+  { id: 'nikhita-leela', paragraph: 1 },
+  { id: 'jacob-s', paragraph: 0 },
+  { id: 'bernard-altman', paragraph: 1 },
+].map(async ({ id, paragraph }) => {
+  const { data } = await getPublishedTestimonial(id);
+  return { data, quote: data.excerpt[paragraph] };
+}));
+
 const questions = [
   {
-    q: 'Do we both need to be on the introductory call?',
+    q: 'Do both partners need to be on the introductory call?',
     a: 'Ideally, yes. It gives each of you a chance to meet me and ask whatever you’d like to ask. If it’s difficult to find a time that suits you both, I’m quite happy to speak to one of you initially.',
   },
   {
-    q: 'What if one of us is reluctant to come?',
+    q: 'What if one person is reluctant to come?',
     a: 'I’d be interested to hear what your reservations are. You’re welcome to bring them to the introductory call. Each of you needs to be free to decide whether you’d like to go ahead.',
   },
   {
-    q: 'Do we have to know whether we want to stay together?',
-    a: 'No. It may well be that this is the very thing you’re struggling with. My role is to help you think this through together. The decision is yours.',
+    q: 'Will you take sides?',
+    a: 'My responsibility is to both of you. There may be times when I question something one of you has said or done. I’d want you to feel quite free to question me too, particularly if you feel I’ve misunderstood you.',
   },
   {
-    q: 'Do we need to commit to five sessions?',
+    q: 'Is there a commitment to five sessions?',
     a: 'No. You can come for a single session and see how you both feel about working with me before deciding whether you’d like to continue.',
   },
   {
-    q: 'What if I’m afraid of my partner’s reaction afterwards?',
+    q: 'What if it feels unsafe to speak freely?',
     a: 'If there is abuse, coercion or violence, or you are afraid of what may happen at home if you speak freely, please seek individual support from a domestic abuse service before considering a joint session. If you are in immediate danger, contact local emergency services.',
   },
 ];
@@ -85,143 +140,170 @@ const jsonLd = [
   contactLinks={{ service, enquiry, whatsapp }}
 >
   <div class="couples">
-    <section id="introduction" class="bg-void text-parchment">
-      <div class="mx-auto max-w-5xl px-6 py-9 md:py-20 lg:py-24 grid md:grid-cols-[1fr_23%] items-center gap-9 md:gap-12 lg:gap-16">
-        <div class="min-w-0">
-          <p class="eyebrow text-parchment/75 mb-4 md:mb-6">Newlands, Cape Town &middot; Online</p>
-          <h1 class="text-[clamp(2.1rem,10vw,2.8rem)] md:text-[clamp(2.8rem,6vw,4.6rem)] leading-[1.04] text-[#e1b66c] mb-6">
-            Couples counselling
-          </h1>
-          <p class="font-heading italic text-[1.55rem] md:text-[2rem] leading-[1.25] max-w-[38ch] text-balance mb-5">
-            One can spend the better part of every day with somebody and miss them terribly.
-          </p>
-          <p class="text-parchment/80 text-base md:text-lg leading-relaxed max-w-[56ch] mb-7">
-            Some couples come to see me in the wake of an affair. Others get on reasonably well, run a household together and can’t remember when last they had any fun.
-          </p>
-          <CtaPair tone="dark" placement="hero" service={service} whatsappHref={whatsapp} whatsappLabel="Message me on WhatsApp" />
-          <a href="#fees" class="inline-block mt-5 text-sm text-parchment/80 underlined">R850 for an hour together &middot; R3,400 for five sessions</a>
-        </div>
-        <figure class="flex items-center gap-4 md:block">
-          <Image
-            src={michael}
-            alt="Michael Kaplan"
-            class="rounded-xl border border-parchment/15 object-cover w-20 h-24 md:w-full md:h-auto md:aspect-[4/5]"
-            widths={[160, 260, 480, 640]}
-            sizes="(min-width: 1024px) 225px, (min-width: 768px) 22vw, 80px"
-            loading="eager"
-            fetchpriority="high"
-          />
-          <figcaption class="md:mt-4">
-            <a href="/about/" class="font-heading text-2xl hover:text-[#e1b66c]">Michael Kaplan</a>
-            <p class="text-sm text-parchment/75 mt-1">Wellness Counsellor<br />ASCHP Reg. 10559</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="bg-background text-foreground" id="what-brings-you-here">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-[30%_1fr] gap-8 md:gap-14">
-        <h2 class="heading text-[#735522]">What were we actually fighting about?</h2>
-        <div class="reading">
-          <p>If I ask you to do the dishes every evening, you might quite reasonably say to me, “But I always do them when you ask.” And the difficulty, as far as I’m concerned, may be precisely that I have to ask.</p>
-          <p>Now it may be quite useful to settle the question of who’s going to do the dishes. I’m also interested in how it is that we’ve spent the entire evening fighting with one another when, on my way home, I was so looking forward to seeing you.</p>
-          <p>Repeated often enough, these seemingly petty fights can suck an extraordinary amount of joy out of a relationship.</p>
+    <section id="introduction" class="hero night">
+      <Image src={coast} alt="" class="landscape" widths={[640, 960, 1280, 1680, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Newlands, Cape Town <span>·</span> Online</p>
+        <h1>Couples <em>counselling</em></h1>
+        <p class="intro">
+          You may be having much the same argument week after week. Perhaps there’s been a breach of trust. Or you get on quite well and can’t remember when last you felt close to one another.
+        </p>
+        <CtaPair tone="dark" placement="hero" service={service} whatsappHref={whatsapp} primaryLabel="Book a free 15-minute call" whatsappLabel="WhatsApp me" />
+        <div class="shortcuts">
+          <a href="#what-brings-you-here">How counselling can help <span aria-hidden="true">↓</span></a>
+          <a href="#fees">Fees · R850 an hour <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="bg-header text-parchment">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 md:gap-16">
-        <div>
-          <h2 class="heading text-[#e1b66c] mb-6">When trust has been broken</h2>
-          <div class="reading text-parchment/85">
-            <p>In the case of infidelity, one of you may be wanting desperately to put the affair behind you, whilst the other is still trying to make sense of what’s happened.</p>
-            <p>That I’m interested in both your experiences doesn’t mean that I hold you equally responsible for the affair. Whether you’d like to try to rebuild trust, and what that would entail, are questions we can take some time over.</p>
-          </div>
-        </div>
-        <div>
-          <h2 class="heading text-[#e1b66c] mb-6">Intimacy</h2>
-          <div class="reading text-parchment/85">
-            <p>You may, for instance, long to be held by your partner and find yourself avoiding even an embrace for fear of what might be expected of you should you respond.</p>
-            <p>It’s curious how difficult it can be to speak about some of our most intimate experiences with the very person with whom we share them.</p>
-            <p>You may also be quite happy together and simply have a sense that there’s a greater depth of intimacy possible between you.</p>
-          </div>
-        </div>
+    <div class="credentials">
+      <div class="wrap credentials-inner">
+        <a href="#about-michael" class="byline">
+          <Image src={michael} alt="" widths={[96, 160, 224]} sizes="84px" loading="eager" />
+          <span><strong>Michael Kaplan</strong>Meet your counsellor <span aria-hidden="true">↓</span></span>
+        </a>
+        <div><strong>10+ years</strong>in mentoring and group facilitation</div>
+        <div><strong>ASCHP</strong>Wellness Counsellor · Reg. 10559</div>
       </div>
-    </section>
-
-    <div class="relative overflow-hidden bg-void">
-      <Image src={coast} alt="" class="absolute inset-0 w-full h-full object-cover object-center" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="lazy" />
-      <div class="absolute inset-0 bg-[#070b14]/55"></div>
-      <p class="relative font-heading text-center italic text-parchment text-4xl md:text-5xl leading-tight max-w-3xl mx-auto px-6 py-24 md:py-36">
-        What is it like for you to be in a relationship with me?
-      </p>
     </div>
 
-    <section class="bg-void text-parchment" id="how-i-work">
-      <div class="max-w-3xl mx-auto px-6 py-16 md:py-24">
-        <h2 class="heading text-[#e1b66c] mb-8">How I work with couples</h2>
-        <div class="reading text-parchment/85">
-          <p>Most of us have a fairly good idea of what it’s like to be in a relationship with our partner. We have considerably less access to what it’s like to be in a relationship with us.</p>
-          <p>In working with a couple, I endeavour to create a space in which both of you feel safe enough to speak quite frankly about your experience of one another, and to reflect on yourselves in the relationship.</p>
-          <p>I draw on both psychodynamic and Gestalt approaches to counselling. I’m interested in what each of you has learnt, often very early on, about what happens when you express anger, ask for affection or allow yourself to depend on somebody. I’m equally interested in what happens between the two of you in the course of our hour together.</p>
-          <p>If, for example, you’re telling me how much you miss your partner, I may ask what it’s like to be telling me this with your partner sitting alongside you. And if you’re willing, I might invite you to turn to them and say it.</p>
-          <p>At times, if you’re both comfortable with it, I bring meditation, breathwork or guided play into our sessions. It can be quite revealing to sit quietly together for a few minutes, each of you aware of your own breathing, and notice how at ease, or ill at ease, you feel in one another’s company.</p>
-          <p>And when you’ve spent months discussing the difficulties in your relationship, it can be a relief to spend a little time enjoying one another.</p>
+    <section id="what-brings-you-here" class="space paper">
+      <div class="wrap">
+        <div class="centred">
+          <p class="eyebrow">Couples counselling</p>
+          <h2>What brings you here?</h2>
+          <p class="intention">You may have quite different ideas about what’s brought you to counselling. I’d like to hear from both of you.</p>
         </div>
-        <div class="mt-9">
-          <CtaPair tone="dark" placement="after-approach" service={service} whatsappHref={whatsapp} whatsappLabel="Message me on WhatsApp" />
+        <div class="concerns">
+          {concerns.map(({ title, heading, experience, work }, index) => (
+            <div class="concern" style={{ '--row': index + 1 }}>
+              <h3>
+                <button type="button" disabled id={'topic-' + index} aria-controls={'response-' + index} aria-expanded="true">
+                  <span class="number" aria-hidden="true">0{index + 1}</span>
+                  {title}
+                  <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 12h18m-8-8 8 8-8 8" />
+                  </svg>
+                </button>
+              </h3>
+              <div id={'response-' + index} class="response" role="region" aria-labelledby={'topic-' + index}>
+                <h4>{heading}</h4>
+                <p>{experience}</p>
+                <h5>How counselling can help</h5>
+                <p>{work}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="centred">
+          <a class="text-link" href="#how-i-work">What happens in a session <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section id="fees" class="bg-background text-foreground">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
-        <figure>
-          <Image src={chairs} alt="Two wicker chairs and bookshelves in the Newlands counselling room" class="w-full h-auto rounded-xl" widths={[400, 680, 960]} sizes="(min-width: 1024px) 460px, (min-width: 768px) 44vw, 100vw" loading="lazy" />
-          <figcaption class="mt-3 text-sm text-foreground/75">My consulting room in <a class="underlined" href="/counselling/cape-town/">Newlands, Cape Town</a></figcaption>
-        </figure>
+    <section id="how-i-work" class="night space">
+      <div class="wrap split">
+        <div class="approach copy">
+          <p class="eyebrow">How I work with couples</p>
+          <h2>In the consulting room</h2>
+          <p>I’m often as interested in the moment one of you goes quiet as I am in what’s being said.</p>
+          <p>It may be that you’ve learnt, quite early on, that the surest way of bringing an argument to an end is to keep quiet. For your partner, that very silence may be the most painful part of the argument.</p>
+          <p>I might pause the conversation here. What happened just then for each of you? What was it that you wanted your partner to understand?</p>
+          <p>My approach draws on both the psychodynamic and Gestalt schools of thought. I endeavour to create a space in which you both feel safe enough to speak frankly about your experience of one another and to reflect on yourselves in the relationship.</p>
+        </div>
+        <div class="room">
+          <CounsellingSlider id="consulting-room" label="The Newlands consulting room" slides={room.map((photo) => photo.alt)}>
+            {room.map(({ src, alt }) => (
+              <Image src={src} alt={alt} widths={[440, 700, 1000, 1350]} sizes="(min-width: 900px) 480px, 94vw" loading="lazy" />
+            ))}
+          </CounsellingSlider>
+          <p class="caption">My consulting room in <a href="/counselling/cape-town/">Newlands, Cape Town</a></p>
+        </div>
+      </div>
+      <div class="wrap practice">
+        <div class="ornament" aria-hidden="true"><i></i><i></i></div>
+        <h3>And sometimes, a little play</h3>
+        <p>When you’ve spent months discussing the difficulties in your relationship, it can be quite a relief to spend a little time enjoying one another. At times, if you’re both comfortable with it, I’ll introduce some guided play. On other occasions I might invite you to sit quietly together for a few minutes, drawing on meditation or breathwork, and notice how you feel in one another’s company.</p>
+        <CtaPair tone="dark" placement="after-approach" service={service} whatsappHref={whatsapp} primaryLabel="Book a free 15-minute call" whatsappLabel="WhatsApp me" align="center" />
+      </div>
+    </section>
+
+    <section id="about-michael" class="paper space">
+      <div class="wrap split bio">
+        <div class="portrait">
+          <Image src={seated} alt="Michael Kaplan" widths={[400, 640, 840, 1100]} sizes="(min-width: 900px) 420px, 84vw" loading="lazy" />
+        </div>
+        <div class="copy">
+          <p class="eyebrow">About me</p>
+          <h2>Michael Kaplan</h2>
+          <p class="qualifications">BA Psychology · ASCHP Wellness Counsellor</p>
+          <p>It’s quite something to sit down with a stranger and speak about the more intimate aspects of your relationship. Part of the reason I offer an introductory call is so that each of you can get a sense of how you feel in my company.</p>
+          <p>Much of my early training took place sitting in a circle of men and boys in Cape Town. I came to Boys to Men as a participant and went on to mentor and facilitate groups there, under the guidance of clinical and forensic psychologist Bernard Altman.</p>
+          <p>Alongside this work, I’ve spent close to three years in India studying and practising meditation and yoga.</p>
+          <a href="/about/" class="text-link">More about my background <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reflections night space">
+      <Image src={mist} alt="" class="landscape" widths={[640, 1080, 1600, 2200]} sizes="100vw" loading="lazy" />
+      <div class="wrap centred">
+        <p class="eyebrow">Reflections</p>
+        <h2>Working with Michael</h2>
+        <p class="context">From individual counselling, mentorship and a professional reference</p>
+        <CounsellingSlider id="reflections" label="Reflections on Michael’s work" slides={reflections.map(({ data }) => data.name)}>
+          {reflections.map(({ data, quote }) => (
+            <figure>
+              <blockquote>“{quote}”</blockquote>
+              <figcaption>
+                {data.portrait && <Image src={data.portrait} style={{ objectPosition: data.portraitPosition }} alt="" width={128} loading="lazy" />}
+                <span><strong>{data.name}</strong>{data.attribution}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </CounsellingSlider>
+        <a href="/testimonials/" class="text-link">Read the full reflections <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="fees" class="paper space">
+      <div class="wrap split practical">
         <div>
-          <h2 class="heading text-[#735522] mb-6">Sessions and fees</h2>
-          <p class="text-lg leading-relaxed">I see couples in person in Newlands, in the Southern Suburbs of Cape Town, and online by video call.</p>
-          <dl class="my-6 divide-y divide-foreground/20 border-y border-foreground/20">
-            <div class="flex justify-between items-center gap-4 py-3">
-              <dt>Introductory call <span class="block text-sm text-foreground/70">15 minutes, online</span></dt>
-              <dd class="font-heading text-3xl">Free</dd>
+          <p class="eyebrow">Practical details</p>
+          <h2>Sessions and fees</h2>
+          <p>I see couples in Newlands, Cape Town, and online by video call. The fee covers both of you.</p>
+          <dl>
+            <div>
+              <dt>Introductory call <span>15 minutes by video call</span></dt>
+              <dd>Free</dd>
             </div>
-            <div class="flex justify-between items-center gap-4 py-3">
-              <dt>One session <span class="block text-sm text-foreground/70">60 minutes for the two of you</span></dt>
-              <dd class="font-heading text-3xl">R850</dd>
+            <div>
+              <dt>One couples session <span>60 minutes</span></dt>
+              <dd>R850</dd>
             </div>
-            <div class="flex justify-between items-center gap-4 py-3">
-              <dt>Five sessions <span class="block text-sm text-foreground/70">R680 per session</span></dt>
-              <dd class="font-heading text-3xl">R3,400</dd>
+            <div>
+              <dt>Five couples sessions <span>R680 per 60-minute session</span></dt>
+              <dd>R3,400</dd>
             </div>
           </dl>
-          <p class="leading-relaxed">The fee covers both of you. Sessions are privately funded and arranged directly with me.</p>
+          <a class="book" href="#book-call" data-cta="book-fit-call" data-service={service} data-placement="fees">Book a free 15-minute call <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="faq">
+          <h3>A few questions</h3>
+          <FAQ items={questions} />
+          <p class="scope">I offer supportive counselling. My practice does not provide psychotherapy, medical treatment or emergency care. You can read more about <a href="/scope/">my scope of practice and confidentiality</a>.</p>
         </div>
       </div>
     </section>
 
-    <section class="bg-header text-parchment">
-      <div class="mx-auto max-w-3xl px-6 py-16 md:py-20">
-        <h2 class="heading text-[#e1b66c] mb-8">A few practical questions</h2>
-        <FAQ items={questions} dark={true} />
-        <p class="text-sm text-parchment/80 leading-relaxed mt-8">
-          I’m registered with the ASCHP as a Wellness Counsellor. I offer supportive counselling. My practice does not provide psychotherapy, medical treatment or emergency care. You can read more about <a href="/scope/" class="underlined">my scope of practice and confidentiality</a>.
-        </p>
-      </div>
-    </section>
-
-    <section id="book-call" class="bg-background text-foreground">
-      <div class="max-w-5xl mx-auto px-6 pt-16 md:pt-24 pb-24">
-        <div class="max-w-2xl mx-auto mb-10">
-          <h2 class="heading text-[#735522] mb-6">A first conversation</h2>
-          <p class="text-lg leading-relaxed mb-5">I’d like to hear a little about what’s been happening between you and what each of you is hoping for in coming to see me. You’re welcome to book a free 15-minute video call below. Ideally I’d meet you both, although I’m happy to speak to one of you initially if that’s easier to arrange.</p>
-          <p class="leading-relaxed">If you’d prefer to write to me, you can
-            <a class="underlined" href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-channel="whatsapp" data-service={service} data-placement="booking">send me a WhatsApp</a> or
-            <a class="underlined" href={enquiry} data-cta="written-enquiry" data-service={service} data-placement="booking">use the enquiry form</a>.
-          </p>
+    <section id="book-call" class="space">
+      <div class="wrap centred">
+        <p class="eyebrow">A first conversation</p>
+        <h2>Book a free <span class="whitespace-nowrap">15-minute call</span></h2>
+        <p class="invitation">I’d be happy to meet you both, hear a little about what’s been happening and see whether I can be of help. If it’s difficult to find a time that suits you both, you’re welcome to speak to me on your own initially.</p>
+        <div class="write">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-channel="whatsapp" data-service={service} data-placement="booking">Message me on WhatsApp <span aria-hidden="true">→</span></a>
+          <a href={enquiry} data-cta="written-enquiry" data-service={service} data-placement="booking">Send a written enquiry <span aria-hidden="true">→</span></a>
         </div>
         <CalEmbed service={service} minHeight="640px" />
       </div>
@@ -230,6 +312,40 @@ const jsonLd = [
     <StickyConsultationCTA label="Free 15-min call" href="#book-call" afterSelector="#introduction" variant="dark" service={service} whatsappHref={whatsapp} desktopFloating={true} prominentWhatsapp={true} />
   </div>
   <script>
+    // A single set of disclosures becomes a side-by-side reader on wide screens.
+    // Keep individual choices local to this page, outside FAQ analytics and the URL.
+    const reader = document.querySelector<HTMLElement>('.couples .concerns');
+    if (reader) {
+      const buttons = Array.from(reader.querySelectorAll('button'));
+      const panels = reader.querySelectorAll<HTMLElement>('.response');
+      const select = (index: number) => {
+        buttons.forEach((button, i) => {
+          button.setAttribute('aria-expanded', String(i === index));
+          panels[i].setAttribute('aria-hidden', String(i !== index));
+        });
+      };
+      const wide = window.matchMedia('(min-width: 900px)');
+      // Keep all topics in reach on mobile. Direct visits to the arguments sitelink open it.
+      select(wide.matches || location.hash === '#what-brings-you-here' ? 0 : -1);
+      reader.classList.add('interactive');
+      buttons.forEach((button, i) => {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          const collapse = !wide.matches && button.getAttribute('aria-expanded') === 'true';
+          select(collapse ? -1 : i);
+          const top = button.getBoundingClientRect().top;
+          if (wide.matches && reader.getBoundingClientRect().top < 76) {
+            reader.scrollIntoView({ block: 'start' });
+          } else if (!wide.matches && !collapse && (top < 80 || top > window.innerHeight * .4)) {
+            button.scrollIntoView({ block: 'start' });
+          }
+        });
+      });
+      wide.addEventListener('change', ({ matches }) => {
+        if (matches && !reader.querySelector('[aria-expanded="true"]')) select(0);
+      });
+    }
+
     // Leave the booking controls and footer unobstructed on short screens.
     const promptBar = document.getElementById('sticky-cta');
     const booking = document.getElementById('book-call');
@@ -243,29 +359,340 @@ const jsonLd = [
 
 <style>
   .couples {
-    --color-void: hsl(220 28% 9%);
-    --color-header: hsl(218 24% 14%);
-    --color-parchment: hsl(36 18% 92%);
+    --color-void: #101521;
+    --color-parchment: #faf4e9;
     --color-gold-light: #e6be76;
+    --ink: #182435;
+    --navy: #101927;
+    --paper: #f6f3ed;
+    --gold: #eac17a;
+    --bronze: #805b29;
+    --rule: #cfc8bb;
+    --font: var(--font-heading);
+    color: var(--ink);
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.72;
   }
-  .eyebrow { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
-  .heading { font-size: clamp(2.15rem, 4vw, 2.85rem); line-height: 1.1; text-wrap: balance; }
-  .reading { font-size: 1.1rem; line-height: 1.75; }
-  .reading p + p { margin-top: 1.2em; }
-  .underlined { text-decoration: underline; text-underline-offset: 4px; }
-  .underlined:hover { text-decoration-thickness: 2px; }
+  /* Align the existing landing-page header with this page's content. */
+  :global(nav:has([data-service="couples"][data-placement="header"])) { background-color: #101927f5; }
+  :global(nav:has([data-service="couples"][data-placement="header"]) > div) {
+    max-width: 1148px;
+    padding-block: 10px;
+  }
+  :global(nav:has([data-service="couples"][data-placement="header"]) img) { height: 52px; filter: brightness(1.42); }
+  :global(nav [data-service="couples"][data-placement="header"]) {
+    background: #d4a95c;
+    color: #101927;
+    font-weight: 500;
+    min-height: 38px;
+  }
+  :global(nav [data-service="couples"][data-placement="header"][data-channel]) {
+    background: transparent;
+    color: #eac17a;
+    border: 1px solid #eac17a99;
+    min-width: 38px;
+  }
+  :global(nav [data-service="couples"][data-placement="header"]:hover) { background: #eac17a; color: #101927; }
+  :global(nav:has([data-service="couples"][data-placement="header"]) a:not([data-cta])) { color: #dedbd3; font-size: .78rem; }
+  .wrap { width: min(86%, 1100px); margin-inline: auto; position: relative; }
+  .space { padding-block: clamp(4rem, 6.5vw, 6rem); }
+  .centred { text-align: center; }
+  .paper { background: var(--paper); }
+  .night { background-color: var(--navy); color: var(--color-parchment); }
+  .split {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: clamp(2.8rem, 6.5vw, 6rem);
+  }
+  .split > * { min-width: 0; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    font: 500 .7rem/1.55 var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .19em;
+    color: var(--bronze);
+  }
+  .eyebrow::before, .centred .eyebrow::after {
+    content: '';
+    width: 2.65rem;
+    height: 1px;
+    background: currentColor;
+    opacity: .75;
+  }
+  .centred .eyebrow { justify-content: center; }
+  .night .eyebrow, .night .text-link { color: var(--gold); }
+  .couples :is(h1, h2, h3, h4) { letter-spacing: -.025em; line-height: 1.06; }
+  h2 { margin: .85rem 0 1.6rem; font-size: clamp(2.6rem, 4.35vw, 3.8rem); text-wrap: balance; }
+  h3, h4 { font-size: clamp(2.1rem, 3.2vw, 2.65rem); }
+  .copy p:not(.eyebrow) + p { margin-top: 1.05rem; }
+  .copy > p:not(.eyebrow), .practice > p, .response > p { opacity: .88; }
+  .text-link {
+    display: inline-flex;
+    gap: .7rem;
+    align-items: center;
+    font-size: .94rem;
+    color: var(--bronze);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    min-height: 42px;
+  }
+  .text-link:hover { border-color: currentColor; }
+  .text-link > span, .book span, .shortcuts span { font-size: 1.13rem; line-height: 1; }
+  .couples :global(a:focus-visible), .couples :global(button:focus-visible),
+  .couples :global(summary:focus-visible), .couples :global([tabindex="0"]:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
   section[id] { scroll-margin-top: 72px; }
-  .couples :global(summary) { font-size: 1.25rem; }
-  .couples :global(details p) { font-size: 1rem; line-height: 1.7; color: hsl(36 18% 92% / .84); padding-top: 1rem; }
-  .couples :global(a:focus-visible), .couples :global(summary:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
-  .couples :global(.cta-primary) { white-space: normal; }
+  .couples :global(.cta-primary), .book {
+    white-space: normal;
+    letter-spacing: .015em;
+    font-size: .97rem;
+    text-transform: none;
+    padding: 1rem 1.5rem;
+  }
+  .couples :global([data-channel="whatsapp"]:is([data-placement="hero"], [data-placement="after-approach"])) {
+    font-size: .94rem;
+    letter-spacing: 0;
+    border-color: #e9e3d483;
+    background: #11192540;
+  }
   .couples :global(#sticky-cta) { visibility: hidden; }
   .couples :global(#sticky-cta.translate-y-0) { visibility: visible; }
   .couples :global(#sticky-cta[inert]) { visibility: hidden; }
-  @media (max-width: 380px) {
-    .couples :global(.cta-primary) { padding-inline: .6rem; font-size: .78rem; }
+
+  /* The coast and the consultation room are photographs from the Cape Town page. */
+  .hero, .reflections { position: relative; isolation: isolate; overflow: hidden; }
+  .landscape, .hero::after, .reflections::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  @media (min-width: 768px) {
-    .reading { font-size: 1.15rem; }
+  .hero .landscape { left: auto; width: 78%; object-position: 50% 48%; }
+  .hero::after {
+    content: '';
+    background: linear-gradient(90deg, var(--navy) 22%, #101927e6 35%, #10192799 52%, transparent 78%),
+      linear-gradient(0deg, #0d1626ba, transparent 67%);
+  }
+  .hero-inner { padding-block: clamp(3.9rem, 5.6vw, 5.8rem) clamp(3rem, 4.8vw, 5rem); }
+  .hero .eyebrow { gap: .75rem; }
+  h1 { font-size: clamp(5.6rem, 8.25vw, 7.7rem); margin-block: 1.5rem 1.8rem; }
+  .hero h1 { line-height: .88; letter-spacing: -.04em; }
+  h1 em { display: block; font-weight: 400; color: var(--gold); }
+  .intro { max-width: 27em; font-size: clamp(1.1rem, 1.45vw, 1.25rem); line-height: 1.6; margin-bottom: 1.9rem; color: #f2eee6; }
+  .shortcuts { display: flex; gap: 1.65rem; margin-top: 1rem; }
+  .shortcuts a { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; font-size: .875rem; color: #deddd9; }
+  .shortcuts span, .shortcuts a:hover { color: var(--gold); }
+  .credentials { background: #ebe6dc; border-block: 1px solid var(--rule); }
+  .credentials-inner {
+    display: grid;
+    grid-template-columns: 1.17fr 1fr 1fr;
+    align-items: center;
+    padding-block: 1.85rem;
+    color: #46505a;
+    font-size: clamp(.82rem, 1.12vw, .95rem);
+    line-height: 1.5;
+  }
+  .credentials-inner > div { border-left: 1px solid #c5bdaf; padding-left: 14%; }
+  .credentials-inner > :not(:last-child) { padding-right: 1.5rem; }
+  .credentials strong { display: block; font: 500 clamp(1.8rem, 2.4vw, 2.2rem)/1.2 var(--font); color: var(--ink); margin-bottom: .25rem; }
+  .byline { display: flex; gap: 1.25rem; align-items: center; color: var(--bronze); }
+  .byline:hover strong { color: var(--bronze); }
+  .byline img { width: 5.25rem; aspect-ratio: 1; border-radius: 50%; border: 3px solid #ebe6dc; outline: 1px solid #b39360; }
+
+  /* Keep the five headings visible beside the selected example on larger screens. */
+  .intention { max-width: 38rem; margin: -.45rem auto 0; text-wrap: balance; }
+  .concerns { margin: 2.4rem auto 1.6rem; scroll-margin-top: 92px; }
+  .interactive button[aria-expanded="true"]:focus-visible { outline-color: var(--bronze); }
+  .concern h3 { font-size: inherit; }
+  .concern button {
+    font: 500 clamp(1.42rem, 2vw, 1.7rem)/1.13 var(--font);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 76px;
+    height: 100%;
+    padding: 1.2rem .9rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    scroll-margin-top: 92px;
+    transition: background .18s, color .18s;
+  }
+  .number { font: 500 .77rem var(--font-body); letter-spacing: .08em; }
+  .number, .concern svg { color: var(--bronze); }
+  .concern svg { margin-left: auto; flex-shrink: 0; }
+  .interactive button { cursor: pointer; }
+  .concerns:not(.interactive) svg { display: none; }
+  .interactive button:hover { background: #eae6dc; }
+  .interactive button[aria-expanded="true"] { background: var(--ink); color: var(--color-parchment); border-color: transparent; border-radius: 8px; }
+  .interactive button[aria-expanded="true"] :is(svg, .number) { color: var(--gold); }
+  .response {
+    padding: clamp(1.6rem, 3.5vw, 3.25rem);
+    border-radius: 12px;
+    background: #eee9df;
+    border: 1px solid #dcd4c4;
+    font-size: clamp(1rem, 1.28vw, 1.075rem);
+    line-height: 1.65;
+  }
+  .response h4 { margin-bottom: .9rem; font-size: clamp(2rem, 2.8vw, 2.5rem); text-wrap: balance; }
+  .response h5 {
+    color: var(--bronze);
+    font: 600 .74rem/1.5 var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    margin: 1.5rem 0 .55rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 900px) {
+    .concerns.interactive { display: grid; grid-template-columns: 38% 1fr; grid-template-rows: repeat(5, 1fr); column-gap: 4.25%; }
+    .interactive .concern { display: contents; }
+    .interactive .concern h3 { grid-area: var(--row) / 1; }
+    .interactive .response { grid-area: 1 / 2 / -1; align-content: center; }
+    /* Size the reader for the longest topic so the controls never move mid-selection. */
+    .interactive .response[aria-hidden="true"] { visibility: hidden; }
+  }
+
+  .room { --slide-radius: 12px; }
+  .room img { width: 100%; aspect-ratio: 1.14; object-fit: cover; }
+  .caption { text-align: center; font-size: .9rem; margin-top: .95rem; color: #e2ded8; }
+  .caption a, .scope a { text-decoration: underline; text-underline-offset: 4px; }
+  .caption a:hover { color: var(--gold); }
+  .practice { text-align: center; }
+  .ornament { display: flex; align-items: center; justify-content: center; margin-block: 3.75rem 2.75rem; color: var(--gold); }
+  .ornament i { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid; }
+  .ornament i + i { margin-left: -.7rem; }
+  .ornament::before, .ornament::after { content: ''; height: 1px; flex: 1; margin-inline: 1.4rem; background: linear-gradient(90deg, transparent, currentColor); opacity: .6; }
+  .ornament::after { transform: rotate(180deg); }
+  .practice h3 { text-wrap: balance; font-style: italic; color: var(--gold); }
+  .practice p { margin: 1.3rem auto 2rem; max-width: 43rem; }
+  .bio { grid-template-columns: .85fr 1.15fr; }
+  .bio h2 { margin-bottom: .8rem; }
+  .qualifications { color: var(--bronze); font-weight: 500; font-size: 1rem; margin-bottom: 1.6rem; }
+  .portrait { position: relative; max-width: 430px; margin-left: 12px; }
+  .portrait img { width: 100%; aspect-ratio: .88; object-fit: cover; object-position: 53% center; border-radius: 47% 47% 10px 10px; }
+  .portrait::before { content: ''; position: absolute; inset: -12px 12px 12px -12px; border: 1px solid #c2a16b; border-radius: 47% 47% 10px 10px; pointer-events: none; }
+  .bio .text-link { margin-top: 1rem; }
+  .reflections::after { content: ''; background: linear-gradient(#101927dd, #101927b8 51%, #101927ea); }
+  .reflections .landscape { object-position: center 67%; }
+  .reflections .wrap { max-width: 820px; }
+  .reflections h2 { margin-bottom: 1rem; }
+  .context { font-size: .98rem; color: #e3dfd9; text-wrap: balance; }
+  .reflections figure { display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: 2.5rem .75rem .5rem; }
+  blockquote { font: italic 400 clamp(1.65rem, 2.5vw, 2.25rem)/1.32 var(--font); text-wrap: balance; }
+  .reflections figcaption { display: flex; gap: 1rem; align-items: center; justify-content: center; text-align: left; color: #e2dfd7; font-size: .9rem; line-height: 1.5; }
+  .reflections figcaption img { width: 3.8rem; height: 3.8rem; object-fit: cover; border-radius: 50%; border: 1px solid #eac17a99; }
+  .reflections strong { display: block; font: 500 1.5rem/1.3 var(--font); color: var(--gold); }
+  .reflections .text-link { margin-top: .9rem; }
+
+  .practical { grid-template-columns: .96fr 1.04fr; align-items: start; }
+  dl { margin: 1.5rem 0 2rem; border-top: 1px solid var(--rule); }
+  dl div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); }
+  dt { font-weight: 500; }
+  dt span { display: block; color: #52575d; font-weight: 400; font-size: .91rem; }
+  dd { color: var(--bronze); font: 500 clamp(1.95rem, 3vw, 2.4rem)/1.1 var(--font); }
+  .book { display: inline-flex; gap: 1rem; align-items: center; justify-content: center; background: var(--ink); color: #fffaf1; border-radius: 8px; }
+  .book:hover { background: #2f4159; }
+  .faq h3 { margin: 1.85rem 0 1.5rem; }
+  .faq :global(details) { border: 1px solid #d6d0c5; background: #efebe3; color: var(--ink); }
+  .faq :global(details:hover), .faq :global(details[open]) { background: #e9e3d7; }
+  .faq :global(summary) { color: inherit; font-size: 1.38rem; line-height: 1.22; font-weight: 500; }
+  .faq :global(summary:focus-visible) { outline-offset: -4px; }
+  .faq :global(summary svg) { color: var(--bronze); }
+  .faq :global(details p) { font-size: 1rem; line-height: 1.65; color: var(--ink); padding-top: 1rem; }
+  .scope { font-size: .91rem; margin-top: 1.45rem; color: #51565c; }
+  #book-call { background: #e3e5e6; }
+  #book-call .wrap { max-width: 996px; }
+  .invitation { max-width: 43rem; margin: auto; }
+  .write { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 1.8rem 0 2.5rem; }
+  .write a { font-size: .95rem; padding: .7rem 1.15rem; border: 1px solid #8d949c; border-radius: 8px; }
+  .write span { margin-left: .5rem; }
+  .write a:hover { background: #f8f6f3; border-color: var(--ink); }
+  #book-call :global(.cal-embed-shell) { border-radius: 14px; background: #f6f3ed; text-align: left; }
+  /* Keep the direct booking link in view if the calendar script is blocked. */
+  #book-call :global(.cal-embed-shell:has(.cal-embed-frame:empty)),
+  #book-call :global(.cal-embed-frame:empty) { min-height: 1px !important; }
+  #book-call :global(.cal-embed-fallback) { color: #50575d; font-size: .9rem; }
+  #book-call :global(.cal-embed-fallback a) { color: var(--bronze); }
+
+  @media (max-width: 1079px) {
+    .wrap { width: 90%; }
+    .credentials-inner > div { padding-left: 1.5rem; }
+    .byline { gap: .9rem; }
+    .byline img { width: 4.35rem; }
+    .hero::after { background: linear-gradient(90deg, var(--navy) 22%, #101927dd 42%, #10192733 85%), linear-gradient(0deg, #101927d9, transparent); }
+    .intro { max-width: 26em; }
+  }
+  @media (max-width: 899px) {
+    .split { grid-template-columns: 1fr; gap: 2.25rem; }
+    .split, .concerns, .practice, .invitation { max-width: 40rem; }
+    .credentials-inner { grid-template-columns: 1.3fr 1fr 1fr; }
+    .credentials-inner > :not(:last-child) { padding-right: .9rem; }
+    .credentials-inner > div { padding-left: 1rem; }
+    .credentials strong { font-size: 1.55rem; }
+    .concern button { min-height: 68px; }
+    .interactive .response[aria-hidden="true"] { display: none; }
+    .concern svg { transform: rotate(90deg); }
+    .interactive button[aria-expanded="true"] { border-radius: 8px 8px 0 0; }
+    .interactive button[aria-expanded="true"] svg { transform: rotate(-90deg); }
+    .response { border-radius: 0 0 8px 8px; margin-bottom: .5rem; }
+    .room img { aspect-ratio: 1.55; }
+    .portrait { width: 80%; max-width: 330px; margin: .75rem auto 0; }
+    .portrait img { aspect-ratio: 1; }
+    .faq h3 { margin-top: .85rem; }
+  }
+  @media (max-width: 699px) {
+    .wrap { width: calc(100% - 2.75rem); }
+    .hero .landscape { width: 100%; height: 76%; object-position: 27% 50%; }
+    .hero::after { background: linear-gradient(0deg, var(--navy) 24%, #101927e8 40%, #1019274d 73%, #101927ba 100%), linear-gradient(90deg, #101927b8, #10192712); }
+    .hero-inner { padding-block: 3rem 2rem; }
+    .hero .eyebrow { font-size: .65rem; gap: .5rem; color: #fff3d9; }
+    .hero .eyebrow::before { width: 1.8rem; }
+    h1 { font-size: clamp(3.9rem, 17.65vw, 5.5rem); margin: 1.6rem 0 2.15rem; }
+    .intro { font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.55rem; }
+    .shortcuts { gap: .24rem; justify-content: space-between; margin-top: .75rem; flex-wrap: wrap; }
+    .shortcuts a { font-size: .8rem; gap: .28rem; }
+    .credentials-inner { grid-template-columns: 1fr 1fr; row-gap: 1.1rem; padding-block: 1.35rem 1.6rem; }
+    .credentials-inner > div:first-of-type { padding: 0 .85rem 0 0; border-left: 0; }
+    .byline { grid-column: 1 / -1; border-bottom: 1px solid var(--rule); padding: 0 0 1.15rem; gap: 1.15rem; }
+    .byline strong { font-size: 1.8rem; }
+    .byline img { width: 4.1rem; }
+    .eyebrow { font-size: .675rem; gap: .7rem; }
+    .eyebrow::before, .centred .eyebrow::after { width: 1.8rem; }
+    h2 { font-size: clamp(2.15rem, 9.9vw, 2.8rem); margin-bottom: 1.25rem; }
+    .space { padding-block: 3.5rem; }
+    .concerns { margin: 2.1rem 0 1rem; }
+    .concern button { padding: .95rem .7rem; gap: .75rem; }
+    .response { padding: 1.5rem 1.1rem; }
+    .response h4 { font-size: 1.85rem; }
+    .response h5 { letter-spacing: .09em; }
+    .room img { aspect-ratio: 1.3; }
+    .practice h3 { font-size: clamp(1.8rem, 7.8vw, 2.1rem); }
+    .ornament { margin-block: 2.6rem 1.9rem; }
+    .ornament::before, .ornament::after { margin-inline: .7rem; }
+    .practice p { margin-block: 1rem 1.6rem; }
+    .reflections figure { padding: 1.75rem 0 .3rem; gap: 1.4rem; }
+    blockquote { font-size: clamp(1.36rem, 6vw, 1.65rem); }
+    .reflections figcaption { font-size: .81rem; }
+    .context { font-size: .89rem; }
+    .qualifications, dt span { font-size: .86rem; }
+    .faq :global(summary) { font-size: 1.24rem; padding-inline: 1rem; }
+    .faq :global(details div) { padding-inline: 1rem; }
+    .write { flex-direction: column; margin: 1.5rem auto; max-width: 24rem; }
+    .book { width: 100%; padding-inline: .9rem; }
+  }
+  @media (max-width: 370px) {
+    .wrap { width: calc(100% - 2.1rem); }
+    .shortcuts a { font-size: .745rem; }
+    .shortcuts span { display: none; }
+    .couples :global(.cta-primary) { font-size: .92rem; padding-inline: .65rem; }
+    .concern button { font-size: 1.3rem; }
+    .number { font-size: .68rem; }
   }
 </style>

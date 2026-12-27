@@ -1,0 +1,100 @@
+---
+interface Props {
+  label: string;
+  slides: string[];
+  id: string;
+}
+const { label, slides, id } = Astro.props;
+---
+
+<div class="gallery" data-counselling-slider role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class="track" id={id} tabindex="0" aria-label={label} role="group">
+    <slot />
+  </div>
+  <div class="controls" hidden>
+    <button type="button" aria-label="Previous slide" aria-controls={id} data-step="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M21 12H3m8 8-8-8 8-8"/>
+      </svg>
+    </button>
+    <div class="dots">
+      {slides.map((title, index) => (
+        <button type="button" aria-label={title} aria-controls={id} data-index={index} aria-current={index === 0 ? 'true' : 'false'}></button>
+      ))}
+    </div>
+    <button type="button" aria-label="Next slide" aria-controls={id} data-step="1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 12h18m-8-8 8 8-8 8"/>
+      </svg>
+    </button>
+    <span class="sr-only" aria-live="polite" aria-atomic="true"></span>
+  </div>
+</div>
+
+<script>
+  // Native scrolling keeps swipe, trackpad and keyboard navigation available without a library.
+  document.querySelectorAll<HTMLElement>('[data-counselling-slider]').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.track')!;
+    const controls = gallery.querySelector<HTMLElement>('.controls')!;
+    const dots = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-index]'));
+    const announcement = controls.querySelector('span')!;
+    if (dots.length < 2) return;
+
+    let current = 0;
+    const go = (index: number) => {
+      const target = (index + dots.length) % dots.length;
+      track.scrollTo({ left: target * track.clientWidth });
+    };
+    for (const button of controls.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        go(button.dataset.step ? current + Number(button.dataset.step) : Number(button.dataset.index));
+      });
+    }
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    track.addEventListener('scroll', () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      if (current === index || !dots[index]) return;
+      dots[current].setAttribute('aria-current', 'false');
+      dots[index].setAttribute('aria-current', 'true');
+      current = index;
+      announcement.textContent = dots[index].getAttribute('aria-label');
+    }, { passive: true });
+    controls.hidden = false;
+  });
+</script>
+
+<style>
+  .gallery { min-width: 0; }
+  .track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--slide-radius, 0);
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track > :global(*) { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+  .controls:not([hidden]), .dots { display: flex; align-items: center; justify-content: center; }
+  .controls { gap: 1rem; margin-top: 1.25rem; color: var(--slider-ink, #ebc682); }
+  button { display: grid; place-items: center; cursor: pointer; height: 44px; }
+  button[data-step] {
+    width: 44px;
+    border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+    border-radius: 50%;
+    transition: background .2s, border-color .2s;
+  }
+  button[data-step]:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, transparent); }
+  svg { width: 21px; }
+  button[data-index] { width: 32px; }
+  button[data-index]::before { content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1px solid; }
+  button[aria-current="true"]::before { background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 15%, transparent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .track { scroll-behavior: smooth; }
+  }
+</style>
