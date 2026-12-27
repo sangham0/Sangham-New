@@ -14,6 +14,7 @@ const mainLinks = [
 const counsellingSubItems = [
   { path: '/counselling', label: 'Counselling Overview' },
   { path: '/counselling/cape-town', label: 'In Person · Cape Town' },
+  { path: '/counselling-for-couples/', label: 'Couples Counselling' },
   { path: '/counselling-for-meditators', label: 'Counselling for Meditators' },
   { path: '/mentoring-for-adolescents', label: 'Mentoring for Teenagers' },
   { path: '/mentoring-for-young-men', label: 'Mentoring for Young Men' },
@@ -42,7 +43,7 @@ const isCurrent = (path: string) => normalise(currentPath) === normalise(path);
 const isCounsellingActive =
   currentPath === '/counselling' ||
   currentPath.startsWith('/counselling/') ||
-  currentPath === '/counselling-for-meditators' ||
+  counsellingSubItems.some(item => isCurrent(item.path)) ||
   currentPath.startsWith('/mentoring-');
 ---
 
@@ -165,7 +166,7 @@ const isCounsellingActive =
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="lg:hidden hidden bg-nav border-b border-nav-foreground/10 overflow-hidden"
+    class="lg:hidden hidden bg-nav border-b border-nav-foreground/10 max-h-[calc(100dvh-72px)] overflow-y-auto"
   >
     <div class="container mx-auto px-6 py-6 flex flex-col gap-1">
       <!-- Home -->

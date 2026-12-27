@@ -90,6 +90,11 @@ const workWithItems = [
 
 const supportPaths = [
   {
+    title: 'Couples counselling',
+    text: 'A space for each of you to speak about your experience of the other and to reflect on yourself in the relationship.',
+    href: '/counselling-for-couples/',
+  },
+  {
     title: 'Mentoring for teenage boys',
     text: 'Developmental mentorship and reflective counselling for boys aged 12 to 17. The service is for the young person, with a clear process for parent involvement.',
     href: '/mentoring-for-adolescents',
@@ -420,9 +425,9 @@ const faqJsonLd = {
     <div class="container mx-auto px-6 py-20 md:py-28 max-w-4xl">
       <h2 class="font-heading text-3xl md:text-4xl text-foreground text-center mb-4">Related Support Paths</h2>
       <p class="text-muted-foreground font-body text-sm leading-relaxed text-center mb-14 max-w-xl mx-auto">
-        Some people need a page that speaks more directly to their age, practice background, or developmental stage.
+        I also work with couples, teenage boys, young men and people involved in contemplative practice.
       </p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {supportPaths.map((path) => (
           <a href={path.href} class="group flex flex-col border border-border/40 rounded-xl p-7 bg-card hover:border-primary/35 hover:-translate-y-[2px] transition-all duration-200">
             <h3 class="font-heading text-xl text-foreground group-hover:text-primary transition-colors mb-3">{path.title}</h3>

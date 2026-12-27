@@ -1,0 +1,271 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalEmbed from '../components/CalEmbed.astro';
+import CtaPair from '../components/CtaPair.astro';
+import FAQ from '../components/FAQ.astro';
+import StickyConsultationCTA from '../components/StickyConsultationCTA.astro';
+import { Image } from 'astro:assets';
+import michael from '../assets/michael-portrait-new.jpg';
+import chairs from '../assets/counselling-cape-town-chairs.webp';
+import coast from '../assets/cape-town-atlantic-dusk.jpg';
+
+const canonicalURL = 'https://www.sangham.org/counselling-for-couples/';
+const description = 'Couples counselling with Michael Kaplan in Newlands, Cape Town, and online. R850 for an hour together. Book a free 15-minute introductory call.';
+const service = 'couples';
+const enquiry = '/contact/?enquiry=couples#written-enquiry';
+const whatsapp = 'https://wa.me/27798407707?text=' + encodeURIComponent(
+  'Hi Michael, I’d like to ask about couples counselling.'
+);
+
+const questions = [
+  {
+    q: 'Do we both need to be on the introductory call?',
+    a: 'Ideally, yes. It gives each of you a chance to meet me and ask whatever you’d like to ask. If it’s difficult to find a time that suits you both, I’m quite happy to speak to one of you initially.',
+  },
+  {
+    q: 'What if one of us is reluctant to come?',
+    a: 'I’d be interested to hear what your reservations are. You’re welcome to bring them to the introductory call. Each of you needs to be free to decide whether you’d like to go ahead.',
+  },
+  {
+    q: 'Do we have to know whether we want to stay together?',
+    a: 'No. It may well be that this is the very thing you’re struggling with. My role is to help you think this through together. The decision is yours.',
+  },
+  {
+    q: 'Do we need to commit to five sessions?',
+    a: 'No. You can come for a single session and see how you both feel about working with me before deciding whether you’d like to continue.',
+  },
+  {
+    q: 'What if I’m afraid of my partner’s reaction afterwards?',
+    a: 'If there is abuse, coercion or violence, or you are afraid of what may happen at home if you speak freely, please seek individual support from a domestic abuse service before considering a joint session. If you are in immediate danger, contact local emergency services.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Couples counselling in Cape Town and online',
+    url: canonicalURL,
+    description,
+    serviceType: 'Couples counselling',
+    provider: {
+      '@type': 'Person',
+      name: 'Michael Kaplan',
+      jobTitle: 'ASCHP-registered Wellness Counsellor',
+      url: 'https://www.sangham.org/about/',
+    },
+    availableChannel: [
+      { '@type': 'ServiceChannel', serviceType: 'Online by video call' },
+      { '@type': 'ServiceChannel', serviceLocation: { '@type': 'Place', name: 'Newlands, Cape Town' } },
+    ],
+    offers: [
+      { '@type': 'Offer', name: '15-minute introductory call', price: '0', priceCurrency: 'ZAR', url: canonicalURL + '#book-call' },
+      { '@type': 'Offer', name: '60-minute couples session', price: '850', priceCurrency: 'ZAR', url: canonicalURL + '#fees' },
+      { '@type': 'Offer', name: 'Five couples sessions', price: '3400', priceCurrency: 'ZAR', url: canonicalURL + '#fees' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions.map(({ q, a }) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Couples Counselling in Cape Town and Online"
+  description={description}
+  canonicalURL={canonicalURL}
+  image="/images/og-counselling.jpg"
+  jsonLd={jsonLd}
+  minimalNav={true}
+  hideStickyBar={true}
+  contactLinks={{ service, enquiry, whatsapp }}
+>
+  <div class="couples">
+    <section id="introduction" class="bg-void text-parchment">
+      <div class="mx-auto max-w-5xl px-6 py-9 md:py-20 lg:py-24 grid md:grid-cols-[1fr_23%] items-center gap-9 md:gap-12 lg:gap-16">
+        <div class="min-w-0">
+          <p class="eyebrow text-parchment/75 mb-4 md:mb-6">Newlands, Cape Town &middot; Online</p>
+          <h1 class="text-[clamp(2.1rem,10vw,2.8rem)] md:text-[clamp(2.8rem,6vw,4.6rem)] leading-[1.04] text-[#e1b66c] mb-6">
+            Couples counselling
+          </h1>
+          <p class="font-heading italic text-[1.55rem] md:text-[2rem] leading-[1.25] max-w-[38ch] text-balance mb-5">
+            One can spend the better part of every day with somebody and miss them terribly.
+          </p>
+          <p class="text-parchment/80 text-base md:text-lg leading-relaxed max-w-[56ch] mb-7">
+            Some couples come to see me in the wake of an affair. Others get on reasonably well, run a household together and can’t remember when last they had any fun.
+          </p>
+          <CtaPair tone="dark" placement="hero" service={service} whatsappHref={whatsapp} whatsappLabel="Message me on WhatsApp" />
+          <a href="#fees" class="inline-block mt-5 text-sm text-parchment/80 underlined">R850 for an hour together &middot; R3,400 for five sessions</a>
+        </div>
+        <figure class="flex items-center gap-4 md:block">
+          <Image
+            src={michael}
+            alt="Michael Kaplan"
+            class="rounded-xl border border-parchment/15 object-cover w-20 h-24 md:w-full md:h-auto md:aspect-[4/5]"
+            widths={[160, 260, 480, 640]}
+            sizes="(min-width: 1024px) 225px, (min-width: 768px) 22vw, 80px"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption class="md:mt-4">
+            <a href="/about/" class="font-heading text-2xl hover:text-[#e1b66c]">Michael Kaplan</a>
+            <p class="text-sm text-parchment/75 mt-1">Wellness Counsellor<br />ASCHP Reg. 10559</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bg-background text-foreground" id="what-brings-you-here">
+      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-[30%_1fr] gap-8 md:gap-14">
+        <h2 class="heading text-[#735522]">What were we actually fighting about?</h2>
+        <div class="reading">
+          <p>If I ask you to do the dishes every evening, you might quite reasonably say to me, “But I always do them when you ask.” And the difficulty, as far as I’m concerned, may be precisely that I have to ask.</p>
+          <p>Now it may be quite useful to settle the question of who’s going to do the dishes. I’m also interested in how it is that we’ve spent the entire evening fighting with one another when, on my way home, I was so looking forward to seeing you.</p>
+          <p>Repeated often enough, these seemingly petty fights can suck an extraordinary amount of joy out of a relationship.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-header text-parchment">
+      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 md:gap-16">
+        <div>
+          <h2 class="heading text-[#e1b66c] mb-6">When trust has been broken</h2>
+          <div class="reading text-parchment/85">
+            <p>In the case of infidelity, one of you may be wanting desperately to put the affair behind you, whilst the other is still trying to make sense of what’s happened.</p>
+            <p>That I’m interested in both your experiences doesn’t mean that I hold you equally responsible for the affair. Whether you’d like to try to rebuild trust, and what that would entail, are questions we can take some time over.</p>
+          </div>
+        </div>
+        <div>
+          <h2 class="heading text-[#e1b66c] mb-6">Intimacy</h2>
+          <div class="reading text-parchment/85">
+            <p>You may, for instance, long to be held by your partner and find yourself avoiding even an embrace for fear of what might be expected of you should you respond.</p>
+            <p>It’s curious how difficult it can be to speak about some of our most intimate experiences with the very person with whom we share them.</p>
+            <p>You may also be quite happy together and simply have a sense that there’s a greater depth of intimacy possible between you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="relative overflow-hidden bg-void">
+      <Image src={coast} alt="" class="absolute inset-0 w-full h-full object-cover object-center" widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="lazy" />
+      <div class="absolute inset-0 bg-[#070b14]/55"></div>
+      <p class="relative font-heading text-center italic text-parchment text-4xl md:text-5xl leading-tight max-w-3xl mx-auto px-6 py-24 md:py-36">
+        What is it like for you to be in a relationship with me?
+      </p>
+    </div>
+
+    <section class="bg-void text-parchment" id="how-i-work">
+      <div class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+        <h2 class="heading text-[#e1b66c] mb-8">How I work with couples</h2>
+        <div class="reading text-parchment/85">
+          <p>Most of us have a fairly good idea of what it’s like to be in a relationship with our partner. We have considerably less access to what it’s like to be in a relationship with us.</p>
+          <p>In working with a couple, I endeavour to create a space in which both of you feel safe enough to speak quite frankly about your experience of one another, and to reflect on yourselves in the relationship.</p>
+          <p>I draw on both psychodynamic and Gestalt approaches to counselling. I’m interested in what each of you has learnt, often very early on, about what happens when you express anger, ask for affection or allow yourself to depend on somebody. I’m equally interested in what happens between the two of you in the course of our hour together.</p>
+          <p>If, for example, you’re telling me how much you miss your partner, I may ask what it’s like to be telling me this with your partner sitting alongside you. And if you’re willing, I might invite you to turn to them and say it.</p>
+          <p>At times, if you’re both comfortable with it, I bring meditation, breathwork or guided play into our sessions. It can be quite revealing to sit quietly together for a few minutes, each of you aware of your own breathing, and notice how at ease, or ill at ease, you feel in one another’s company.</p>
+          <p>And when you’ve spent months discussing the difficulties in your relationship, it can be a relief to spend a little time enjoying one another.</p>
+        </div>
+        <div class="mt-9">
+          <CtaPair tone="dark" placement="after-approach" service={service} whatsappHref={whatsapp} whatsappLabel="Message me on WhatsApp" />
+        </div>
+      </div>
+    </section>
+
+    <section id="fees" class="bg-background text-foreground">
+      <div class="max-w-5xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+        <figure>
+          <Image src={chairs} alt="Two wicker chairs and bookshelves in the Newlands counselling room" class="w-full h-auto rounded-xl" widths={[400, 680, 960]} sizes="(min-width: 1024px) 460px, (min-width: 768px) 44vw, 100vw" loading="lazy" />
+          <figcaption class="mt-3 text-sm text-foreground/75">My consulting room in <a class="underlined" href="/counselling/cape-town/">Newlands, Cape Town</a></figcaption>
+        </figure>
+        <div>
+          <h2 class="heading text-[#735522] mb-6">Sessions and fees</h2>
+          <p class="text-lg leading-relaxed">I see couples in person in Newlands, in the Southern Suburbs of Cape Town, and online by video call.</p>
+          <dl class="my-6 divide-y divide-foreground/20 border-y border-foreground/20">
+            <div class="flex justify-between items-center gap-4 py-3">
+              <dt>Introductory call <span class="block text-sm text-foreground/70">15 minutes, online</span></dt>
+              <dd class="font-heading text-3xl">Free</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4 py-3">
+              <dt>One session <span class="block text-sm text-foreground/70">60 minutes for the two of you</span></dt>
+              <dd class="font-heading text-3xl">R850</dd>
+            </div>
+            <div class="flex justify-between items-center gap-4 py-3">
+              <dt>Five sessions <span class="block text-sm text-foreground/70">R680 per session</span></dt>
+              <dd class="font-heading text-3xl">R3,400</dd>
+            </div>
+          </dl>
+          <p class="leading-relaxed">The fee covers both of you. Sessions are privately funded and arranged directly with me.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-header text-parchment">
+      <div class="mx-auto max-w-3xl px-6 py-16 md:py-20">
+        <h2 class="heading text-[#e1b66c] mb-8">A few practical questions</h2>
+        <FAQ items={questions} dark={true} />
+        <p class="text-sm text-parchment/80 leading-relaxed mt-8">
+          I’m registered with the ASCHP as a Wellness Counsellor. I offer supportive counselling. My practice does not provide psychotherapy, medical treatment or emergency care. You can read more about <a href="/scope/" class="underlined">my scope of practice and confidentiality</a>.
+        </p>
+      </div>
+    </section>
+
+    <section id="book-call" class="bg-background text-foreground">
+      <div class="max-w-5xl mx-auto px-6 pt-16 md:pt-24 pb-24">
+        <div class="max-w-2xl mx-auto mb-10">
+          <h2 class="heading text-[#735522] mb-6">A first conversation</h2>
+          <p class="text-lg leading-relaxed mb-5">I’d like to hear a little about what’s been happening between you and what each of you is hoping for in coming to see me. You’re welcome to book a free 15-minute video call below. Ideally I’d meet you both, although I’m happy to speak to one of you initially if that’s easier to arrange.</p>
+          <p class="leading-relaxed">If you’d prefer to write to me, you can
+            <a class="underlined" href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-channel="whatsapp" data-service={service} data-placement="booking">send me a WhatsApp</a> or
+            <a class="underlined" href={enquiry} data-cta="written-enquiry" data-service={service} data-placement="booking">use the enquiry form</a>.
+          </p>
+        </div>
+        <CalEmbed service={service} minHeight="640px" />
+      </div>
+    </section>
+
+    <StickyConsultationCTA label="Free 15-min call" href="#book-call" afterSelector="#introduction" variant="dark" service={service} whatsappHref={whatsapp} desktopFloating={true} prominentWhatsapp={true} />
+  </div>
+  <script>
+    // Leave the booking controls and footer unobstructed on short screens.
+    const promptBar = document.getElementById('sticky-cta');
+    const booking = document.getElementById('book-call');
+    if (promptBar && booking && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        promptBar.inert = entry.isIntersecting || entry.boundingClientRect.top < 0;
+      }).observe(booking);
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .couples {
+    --color-void: hsl(220 28% 9%);
+    --color-header: hsl(218 24% 14%);
+    --color-parchment: hsl(36 18% 92%);
+    --color-gold-light: #e6be76;
+  }
+  .eyebrow { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+  .heading { font-size: clamp(2.15rem, 4vw, 2.85rem); line-height: 1.1; text-wrap: balance; }
+  .reading { font-size: 1.1rem; line-height: 1.75; }
+  .reading p + p { margin-top: 1.2em; }
+  .underlined { text-decoration: underline; text-underline-offset: 4px; }
+  .underlined:hover { text-decoration-thickness: 2px; }
+  section[id] { scroll-margin-top: 72px; }
+  .couples :global(summary) { font-size: 1.25rem; }
+  .couples :global(details p) { font-size: 1rem; line-height: 1.7; color: hsl(36 18% 92% / .84); padding-top: 1rem; }
+  .couples :global(a:focus-visible), .couples :global(summary:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+  .couples :global(.cta-primary) { white-space: normal; }
+  .couples :global(#sticky-cta) { visibility: hidden; }
+  .couples :global(#sticky-cta.translate-y-0) { visibility: visible; }
+  .couples :global(#sticky-cta[inert]) { visibility: hidden; }
+  @media (max-width: 380px) {
+    .couples :global(.cta-primary) { padding-inline: .6rem; font-size: .78rem; }
+  }
+  @media (min-width: 768px) {
+    .reading { font-size: 1.15rem; }
+  }
+</style>

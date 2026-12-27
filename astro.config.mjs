@@ -9,6 +9,7 @@ const LAST_SIGNIFICANT_UPDATE = '2026-07-21';
 // Pages revised or published after the site-wide pass above carry their own
 // date, so a genuinely newer page is not advertised as older than it is.
 const PAGE_LAST_MODIFIED = {
+  [`${SITE}/counselling-for-couples/`]: '2026-12-27',
   [`${SITE}/counselling/cape-town/`]: '2026-09-11',
   [`${SITE}/counselling/community-organisations/`]: '2026-09-14',
   [`${SITE}/counselling/workplace-wellbeing/`]: '2026-09-14',

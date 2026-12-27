@@ -80,6 +80,16 @@ try {
   attribution = JSON.parse(sessionStorage.getItem("sangham_attribution") || "{}");
 } catch (e) {}
 
+// On a direct ad visit this inline script runs before analytics.ts has
+// captured first-touch attribution. Forward only the same four UTM fields.
+if (!attribution || !attribution.initial_landing_page) {
+  attribution = {};
+  var landingParams = new URLSearchParams(window.location.search);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function(key) {
+    attribution[key] = (landingParams.get(key) || "").slice(0, 120);
+  });
+}
+
 var calConfig = { layout: "month_view" };
 ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function(key) {
   if (attribution[key]) calConfig[key] = attribution[key];

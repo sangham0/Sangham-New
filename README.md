@@ -1,8 +1,8 @@
 # Sangham.org
 
 Sangham.org is the public platform of Michael Kaplan (Swami Ramarishi), an ASCHP-registered
-Wellness Counsellor (Reg. No. 10559, South Africa). The site presents four offers: online
-counselling for adults, counselling specifically for meditators and contemplative practitioners,
+Wellness Counsellor (Reg. No. 10559, South Africa). The site presents five offers: counselling for adults,
+couples counselling, counselling specifically for meditators and contemplative practitioners,
 mentorship for young men aged 18-25, and mentorship for teenage boys aged 12-17 with a parent-facing information and enrolment page.
 It is a static site with no server-side logic; all dynamic behaviour (booking, forms, analytics)
 is handled by third-party embeds.
@@ -76,6 +76,7 @@ node scripts/generate-og-images.mjs  # regenerate social preview images (1200x63
     │   ├── index.astro                         # Homepage
     │   ├── about.astro
     │   ├── counselling.astro                   # Main counselling offer
+    │   ├── counselling-for-couples.astro       # Couples counselling in Newlands and online
     │   ├── counselling-for-meditators.astro    # Niche landing page for meditators & practitioners
     │   ├── online-counselling-south-africa.astro  # SEO landing page (hreflang pair with /counselling)
     │   ├── mentoring-for-adolescents.astro

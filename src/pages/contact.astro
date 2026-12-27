@@ -243,6 +243,7 @@ const jsonLd = [
             >
               <option value="" disabled selected>Please select...</option>
               <option value="One-on-one counselling">One-on-one counselling</option>
+              <option value="Couples counselling">Couples counselling</option>
               <option value="Five-session integrative process">Five-session integrative process</option>
               <option value="Ongoing counselling">Ongoing counselling</option>
               <option value="Counselling for meditators / practice support">Counselling for meditators / practice support</option>
@@ -326,9 +327,10 @@ const jsonLd = [
 
   // Pre-select enquiry type from query param
   const params = new URLSearchParams(window.location.search);
-  if (params.get('enquiry') === 'workshop-group') {
-    const select = document.getElementById('enquiry_type') as HTMLSelectElement;
-    if (select) select.value = 'Workshop or group session';
+  const select = document.getElementById('enquiry_type') as HTMLSelectElement | null;
+  if (select) {
+    if (params.get('enquiry') === 'workshop-group') select.value = 'Workshop or group session';
+    if (params.get('enquiry') === 'couples') select.value = 'Couples counselling';
   }
 
   const form = document.getElementById('contact-form') as HTMLFormElement;

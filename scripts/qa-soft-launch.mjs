@@ -56,6 +56,12 @@ for (const { filename, html } of allHtml) {
 
 const previews = [
   {
+    route: '/counselling-for-couples',
+    canonical: 'https://www.sangham.org/counselling-for-couples/',
+    image: 'https://www.sangham.org/images/og-counselling.jpg',
+    title: 'Couples Counselling in Cape Town and Online | Sangham',
+  },
+  {
     route: '/counselling/cape-town',
     canonical: 'https://www.sangham.org/counselling/cape-town/',
     image: 'https://www.sangham.org/images/og-counselling.jpg',
@@ -243,6 +249,20 @@ for (const [label, html] of [['contact', contactHtml], ['homepage newsletter', h
     assert(html.includes(`name="${field}"`), `${label}: missing hidden attribution field ${field}`);
   }
 }
+
+const couplesPath = '/counselling-for-couples/';
+const couples = htmlFor('/counselling-for-couples');
+assert(sitemap.includes(couplesPath), 'The couples counselling page is missing from the sitemap');
+for (const route of ['/', '/counselling', '/counselling/cape-town']) {
+  assert(htmlFor(route).includes('href="' + couplesPath + '"'), route + ': couples counselling link missing');
+}
+for (const fee of ['R850', 'R3,400', 'R680']) {
+  assert(couples.includes(fee), 'Couples counselling fee missing: ' + fee);
+}
+assert(couples.includes('id="cal-inline-embed"'), 'Couples fit-call calendar missing');
+assert(couples.includes('href="/contact/?enquiry=couples#written-enquiry"') && contactHtml.includes('value="Couples counselling"'), 'Couples written enquiry path missing');
+assert(analyticsSource.includes("'/counselling-for-couples': 'CP'"), 'Paid couples enquiries must carry their own reference');
+assert(/data-service="couples"[^>]*data-placement="sticky-mobile"/.test(couples), 'Couples mobile contact prompt missing');
 
 const routeFiles = new Set(htmlFiles.map((filename) => path.relative(dist, filename).replace(/\\/g, '/')));
 for (const { filename, html } of allHtml) {

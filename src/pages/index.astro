@@ -66,6 +66,13 @@ const audiencePaths = [
     cta: 'Explore counselling',
   },
   {
+    title: 'Couples counselling',
+    text: 'For the two of you, whether trust has been broken, you keep having the same fight or you simply miss one another.',
+    path: '/counselling-for-couples/',
+    service: 'couples',
+    cta: 'Explore couples counselling',
+  },
+  {
     title: 'For meditators & practitioners',
     text: 'A grounded space to make sense of what meditation and contemplative practice can open, with someone who knows the terrain.',
     path: '/counselling-for-meditators',
@@ -213,11 +220,11 @@ const waysCards = [
       <p class="text-muted-foreground font-body text-sm text-center mb-10 max-w-xl mx-auto">
         This work takes a few distinct forms. Go directly to the one that fits your situation.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
         {audiencePaths.map((card) => (
           <a
             href={card.path}
-            class="group flex flex-col border border-border rounded-lg p-6 bg-card/40 hover:border-primary/40 hover:-translate-y-[2px] transition-all duration-200 ease-out"
+            class="group flex flex-col sm:last:col-span-2 lg:col-span-2 lg:nth-[n+4]:col-span-3 border border-border rounded-lg p-6 bg-card/40 hover:border-primary/40 hover:-translate-y-[2px] transition-all duration-200 ease-out"
             data-cta="home-service-router"
             data-service={card.service}
             data-placement="homepage-router"

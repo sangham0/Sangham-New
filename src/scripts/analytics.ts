@@ -38,6 +38,7 @@ function populateAttributionFields(): void {
  */
 const LANDING_CODES: Record<string, string> = {
   '/counselling/cape-town': 'CT',
+  '/counselling-for-couples': 'CP',
   '/counselling/workplace-wellbeing': 'WW',
   '/counselling/community-organisations': 'CG',
   '/counselling-for-meditators': 'MD',
@@ -195,6 +196,7 @@ const SCROLL_PAGES = [
   '/',
   '/counselling',
   '/counselling/cape-town',
+  '/counselling-for-couples',
   '/counselling/community-organisations',
   '/counselling/workplace-wellbeing',
   '/mentoring-for-young-men',
